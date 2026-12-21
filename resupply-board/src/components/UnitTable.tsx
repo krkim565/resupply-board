@@ -1,11 +1,14 @@
 import { useEffect, useRef } from 'react'
 import type { Unit } from '../types'
 import { unitStatus, type UnitStatus } from '../unitStatus'
+import { StatusFilter, type StatusFilterValue } from './StatusFilter'
 
 type UnitTableProps = {
   units: Unit[]
   selectedUnitId: number | null
   onSelectUnit: (id: number) => void
+  statusFilter: StatusFilterValue
+  onStatusFilterChange: (value: StatusFilterValue) => void
 }
 
 const STATUS_CLASS: Record<UnitStatus, string> = {
@@ -18,6 +21,8 @@ export function UnitTable({
   units,
   selectedUnitId,
   onSelectUnit,
+  statusFilter,
+  onStatusFilterChange,
 }: UnitTableProps) {
   const selectedRowRef = useRef<HTMLTableRowElement>(null)
 
@@ -28,6 +33,7 @@ export function UnitTable({
   return (
     <aside className="unit-panel">
       <h1>Units</h1>
+      <StatusFilter value={statusFilter} onChange={onStatusFilterChange} />
       <div className="unit-table-wrap">
         <table className="unit-table">
           <thead>
